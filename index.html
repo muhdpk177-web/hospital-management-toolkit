@@ -5,167 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospital Management Toolkit</title>
 <style>
+:root{--teal:#087e8b;--ink:#18323a;--muted:#60757b;--bg:#eef4f8}
 *{box-sizing:border-box}
-body{margin:0;padding:18px;font-family:Arial;background:#eef4f8;color:#18323a}
-header{text-align:center;color:#087e8b;padding:15px}
-.container{max-width:750px;margin:auto}
-.card{background:white;padding:22px;margin:18px 0;border-radius:14px;box-shadow:0 3px 12px #ccd5da}
-h2{color:#087e8b}
-label{display:block;margin:12px 0 5px;font-weight:bold}
-input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px}
-button{background:#087e8b;color:white;border:0;padding:12px 18px;border-radius:7px;margin-top:15px;font-size:15px}
-.secondary{background:#607d8b}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left;font-size:13px}
-.notice{background:#fff3cd;padding:12px;border-radius:8px;font-size:13px}
-#status{color:green;margin-top:10px}
+body{margin:0;padding:16px;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{text-align:center;padding:18px 8px;color:var(--teal)}
+.wrap{max-width:900px;margin:auto}
+.notice{background:#fff3cd;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat,.card{background:white;border-radius:13px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.stat strong{display:block;font-size:27px;color:var(--teal);margin-top:7px}
+.card{margin:16px 0}
+h2{margin-top:0;color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5da;border-radius:8px;font-size:16px;background:white}
+button{background:var(--teal);color:white;border:0;border-radius:8px;padding:12px 17px;margin:12px 8px 0 0;font-size:15px;cursor:pointer}
+button.secondary{background:#607d8b}
+table{width:100%;border-collapse:collapse;margin-top:12px;min-width:520px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e5ecef;font-size:13px}
+th{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+#status{color:#087e5b;font-weight:bold;margin-top:12px}
+.empty{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.stat strong{font-size:23px}}
 </style>
 </head>
 <body>
-<header>
+<header class="wrap">
 <h1>Hospital Management Toolkit</h1>
-<p>Smart Hospital Administration System</p>
+<p>Hospital administration dashboard · Learning prototype</p>
 </header>
+<main class="wrap">
+<div class="notice"><strong>Demo only:</strong> Do not enter real patient information. This prototype stores sample records in this browser only. It is not an approved hospital information system.</div>
 
-<main class="container">
-<div class="notice">
-<strong>Demo application only.</strong> Never enter real patient information.
-</div>
+<section class="stats" aria-label="Dashboard statistics">
+<div class="stat">Total OPD registrations<strong id="totalOpd">0</strong></div>
+<div class="stat">Today's OPD registrations<strong id="todayOpd">0</strong></div>
+<div class="stat">Total IP admissions<strong id="totalIp">0</strong></div>
+</section>
 
 <section class="card">
 <h2>OPD Patient Registration</h2>
 <form id="opdForm">
-
-<label>Patient Name</label>
-<input id="name" required maxlength="70" placeholder="Enter demo name">
-
-<label>Age</label>
-<input id="age" type="number" min="0" max="120" required>
-
-<label>Gender</label>
-<select id="gender" required>
-<option value="">Select Gender</option>
-<option>Male</option>
-<option>Female</option>
-<option>Other</option>
-</select>
-
-<label>Department</label>
-<select id="department" required>
-<option value="">Select Department</option>
-<option>General Medicine</option>
-<option>General Surgery</option>
-<option>Cardiology</option>
-<option>Orthopaedics</option>
-<option>Paediatrics</option>
-<option>Dermatology</option>
-<option>ENT</option>
-<option>Ophthalmology</option>
-<option>Obstetrics and Gynaecology</option>
-</select>
-
-<label>Registration Date</label>
-<input id="date" type="date" required>
-
-<button type="submit">Register Patient</button>
-<button type="reset" class="secondary">Clear</button>
-<p id="status" role="status"></p>
+<div class="grid">
+<div><label for="opdName">Patient name (demo) *</label><input id="opdName" required maxlength="70" placeholder="Demo name"></div>
+<div><label for="opdAge">Age *</label><input id="opdAge" type="number" min="0" max="120" required></div>
+<div><label for="opdGender">Gender *</label><select id="opdGender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></div>
+<div><label for="opdDept">Department *</label><select id="opdDept" required><option value="">Select department</option><option>General Medicine</option><option>General Surgery</option><option>Paediatrics</option><option>Orthopaedics</option><option>Obstetrics & Gynaecology</option><option>Dermatology</option><option>ENT</option><option>Ophthalmology</option><option>Cardiology</option><option>Other</option></select></div>
+<div><label for="opdDate">Registration date *</label><input id="opdDate" type="date" required></div>
+</div>
+<button type="submit">Save OPD demo registration</button>
+<button type="reset" class="secondary">Clear form</button>
 </form>
+<p id="opdStatus" role="status"></p>
 </section>
 
 <section class="card">
-<h2>OPD Registration Records</h2>
-<div style="overflow-x:auto">
-<table>
-<thead>
-<tr>
-<th>Patient ID</th>
-<th>Name</th>
-<th>Age</th>
-<th>Department</th>
-<th>Date</th>
-</tr>
-</thead>
-<tbody id="records">
-<tr><td colspan="5">No registrations yet</td></tr>
-</tbody>
-</table>
+<h2>IP Admission Tracker</h2>
+<form id="ipForm">
+<div class="grid">
+<div><label for="ipName">Patient name (demo) *</label><input id="ipName" required maxlength="70" placeholder="Demo name"></div>
+<div><label for="ipAge">Age *</label><input id="ipAge" type="number" min="0" max="120" required></div>
+<div><label for="ipWard">Ward / Unit *</label><input id="ipWard" required maxlength="50" placeholder="e.g. Medical Ward"></div>
+<div><label for="ipDate">Admission date *</label><input id="ipDate" type="date" required></div>
 </div>
-<button class="secondary" onclick="clearRecords()">Clear Demo Records</button>
+<button type="submit">Save IP demo admission</button>
+<button type="reset" class="secondary">Clear form</button>
+</form>
+<p id="ipStatus" role="status"></p>
+</section>
+
+<section class="card">
+<h2>Department-wise OPD Count</h2>
+<div class="table-wrap"><table><thead><tr><th>Department</th><th>Registrations</th></tr></thead><tbody id="deptRows"><tr><td colspan="2" class="empty">No registrations yet</td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+<h2>Recent OPD Registrations</h2>
+<div class="table-wrap"><table><thead><tr><th>Demo ID</th><th>Name</th><th>Age</th><th>Department</th><th>Date</th></tr></thead><tbody id="opdRows"><tr><td colspan="5" class="empty">No registrations yet</td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+<h2>IP Admission Records</h2>
+<div class="table-wrap"><table><thead><tr><th>Demo ID</th><th>Name</th><th>Age</th><th>Ward / Unit</th><th>Date</th></tr></thead><tbody id="ipRows"><tr><td colspan="5" class="empty">No admissions yet</td></tr></tbody></table></div>
+<button class="secondary" type="button" id="clearData">Clear all demo records</button>
+<p class="note">Records are stored in this browser on this device. They are not shared with other users or devices and may be lost if browser data is cleared.</p>
+<p id="clearStatus" role="status"></p>
 </section>
 </main>
-
+<footer>Hospital Management Toolkit · Open-source learning prototype</footer>
 <script>
-const key="hospital_opd_demo";
-const form=document.getElementById("opdForm");
-const records=document.getElementById("records");
-const status=document.getElementById("status");
-
-document.getElementById("date").value=
-new Date().toISOString().slice(0,10);
-
-function getData(){
-try{return JSON.parse(localStorage.getItem(key)||"[]")}
-catch{return []}
+const OPD_KEY='hmt_opd_demo_v2', IP_KEY='hmt_ip_demo_v2';
+const $=id=>document.getElementById(id);
+const now=new Date(), localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$('opdDate').value=localDate; $('ipDate').value=localDate;
+function read(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
+function safeSave(key,data){localStorage.setItem(key,JSON.stringify(data))}
+function addCell(row,value){const cell=document.createElement('td');cell.textContent=String(value);row.appendChild(cell)}
+function render(){
+ const opd=read(OPD_KEY), ip=read(IP_KEY);
+ $('totalOpd').textContent=opd.length;
+ $('todayOpd').textContent=opd.filter(p=>p.date===localDate).length;
+ $('totalIp').textContent=ip.length;
+ const dept={};opd.forEach(p=>dept[p.department]=(dept[p.department]||0)+1);
+ const dr=$('deptRows');dr.replaceChildren();
+ if(!Object.keys(dept).length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=2;td.textContent='No registrations yet';td.className='empty';tr.appendChild(td);dr.appendChild(tr)}
+ else Object.entries(dept).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,count])=>{const tr=document.createElement('tr');addCell(tr,name);addCell(tr,count);dr.appendChild(tr)});
+ const or=$('opdRows');or.replaceChildren();
+ if(!opd.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=5;td.textContent='No registrations yet';td.className='empty';tr.appendChild(td);or.appendChild(tr)}
+ opd.forEach(p=>{const tr=document.createElement('tr');[p.id,p.name,p.age,p.department,p.date].forEach(v=>addCell(tr,v));or.appendChild(tr)});
+ const ir=$('ipRows');ir.replaceChildren();
+ if(!ip.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=5;td.textContent='No admissions yet';td.className='empty';tr.appendChild(td);ir.appendChild(tr)}
+ ip.forEach(p=>{const tr=document.createElement('tr');[p.id,p.name,p.age,p.ward,p.date].forEach(v=>addCell(tr,v));ir.appendChild(tr)});
 }
-
-function showRecords(){
-records.innerHTML="";
-const data=getData();
-
-if(data.length===0){
-records.innerHTML='<tr><td colspan="5">No registrations yet</td></tr>';
-return;
-}
-
-data.forEach(p=>{
-const tr=document.createElement("tr");
-[p.id,p.name,p.age,p.department,p.date].forEach(v=>{
-const td=document.createElement("td");
-td.textContent=v;
-tr.appendChild(td);
+$('opdForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!e.target.reportValidity())return;
+ const data=read(OPD_KEY);const p={id:'OPD-'+Date.now().toString().slice(-8),name:$('opdName').value.trim(),age:$('opdAge').value,department:$('opdDept').value,date:$('opdDate').value};
+ if(!p.name)return;
+ try{data.unshift(p);safeSave(OPD_KEY,data);render();$('opdStatus').textContent='Demo OPD registration saved. ID: '+p.id;e.target.reset();$('opdDate').value=localDate}
+ catch{$('opdStatus').textContent='Could not save in this browser.'}
 });
-records.appendChild(tr);
+$('ipForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!e.target.reportValidity())return;
+ const data=read(IP_KEY);const p={id:'IP-'+Date.now().toString().slice(-8),name:$('ipName').value.trim(),age:$('ipAge').value,ward:$('ipWard').value.trim(),date:$('ipDate').value};
+ if(!p.name||!p.ward)return;
+ try{data.unshift(p);safeSave(IP_KEY,data);render();$('ipStatus').textContent='Demo IP admission saved. ID: '+p.id;e.target.reset();$('ipDate').value=localDate}
+ catch{$('ipStatus').textContent='Could not save in this browser.'}
 });
-}
-
-form.addEventListener("submit",function(e){
-e.preventDefault();
-
-const data=getData();
-const patient={
-id:"DEMO-"+Date.now().toString().slice(-8),
-name:document.getElementById("name").value.trim(),
-age:document.getElementById("age").value,
-department:document.getElementById("department").value,
-date:document.getElementById("date").value
-};
-
-if(!patient.name)return;
-
-data.unshift(patient);
-
-try{
-localStorage.setItem(key,JSON.stringify(data));
-showRecords();
-status.textContent="Registration successful! ID: "+patient.id;
-form.reset();
-document.getElementById("date").value=
-new Date().toISOString().slice(0,10);
-}catch{
-status.textContent="Unable to save. Check browser storage.";
-}
+$('clearData').addEventListener('click',()=>{
+ if(confirm('Delete all OPD and IP demo records stored in this browser?')){
+ localStorage.removeItem(OPD_KEY);localStorage.removeItem(IP_KEY);render();$('clearStatus').textContent='All demo records cleared.';
+ }
 });
-
-function clearRecords(){
-if(confirm("Delete all demo records?")){
-localStorage.removeItem(key);
-showRecords();
-status.textContent="Demo records cleared.";
-}
-}
-
-showRecords();
+render();
 </script>
 </body>
 </html>
