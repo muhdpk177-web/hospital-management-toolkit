@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,59 +5,167 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospital Management Toolkit</title>
 <style>
-body {
-  margin: 0;
-  padding: 25px;
-  font-family: Arial, sans-serif;
-  background: #eef4f8;
-  color: #18323a;
-}
-header {
-  text-align: center;
-  color: #087e8b;
-}
-.card {
-  background: white;
-  padding: 25px;
-  margin: 25px auto;
-  max-width: 450px;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px #ccc;
-  text-align: center;
-}
-button {
-  background: #087e8b;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-size: 16px;
-}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:Arial;background:#eef4f8;color:#18323a}
+header{text-align:center;color:#087e8b;padding:15px}
+.container{max-width:750px;margin:auto}
+.card{background:white;padding:22px;margin:18px 0;border-radius:14px;box-shadow:0 3px 12px #ccd5da}
+h2{color:#087e8b}
+label{display:block;margin:12px 0 5px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{background:#087e8b;color:white;border:0;padding:12px 18px;border-radius:7px;margin-top:15px;font-size:15px}
+.secondary{background:#607d8b}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left;font-size:13px}
+.notice{background:#fff3cd;padding:12px;border-radius:8px;font-size:13px}
+#status{color:green;margin-top:10px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>Hospital Management Toolkit</h1>
-<p>Smart Solutions for Hospital Administration</p>
+<p>Smart Hospital Administration System</p>
 </header>
 
-<div class="card">
-<h2>Hospital Operations</h2>
-<p>Welcome to our Hospital Management System.</p>
-<button onclick="alert('OPD Registration Module Coming Soon!')">
-OPD Registration
-</button>
+<main class="container">
+<div class="notice">
+<strong>Demo application only.</strong> Never enter real patient information.
 </div>
 
-<div class="card">
-<h2>About Project</h2>
-<p>An open-source initiative to improve hospital administration and healthcare operations through technology.</p>
+<section class="card">
+<h2>OPD Patient Registration</h2>
+<form id="opdForm">
+
+<label>Patient Name</label>
+<input id="name" required maxlength="70" placeholder="Enter demo name">
+
+<label>Age</label>
+<input id="age" type="number" min="0" max="120" required>
+
+<label>Gender</label>
+<select id="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Department</label>
+<select id="department" required>
+<option value="">Select Department</option>
+<option>General Medicine</option>
+<option>General Surgery</option>
+<option>Cardiology</option>
+<option>Orthopaedics</option>
+<option>Paediatrics</option>
+<option>Dermatology</option>
+<option>ENT</option>
+<option>Ophthalmology</option>
+<option>Obstetrics and Gynaecology</option>
+</select>
+
+<label>Registration Date</label>
+<input id="date" type="date" required>
+
+<button type="submit">Register Patient</button>
+<button type="reset" class="secondary">Clear</button>
+<p id="status" role="status"></p>
+</form>
+</section>
+
+<section class="card">
+<h2>OPD Registration Records</h2>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>Patient ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Department</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody id="records">
+<tr><td colspan="5">No registrations yet</td></tr>
+</tbody>
+</table>
 </div>
+<button class="secondary" onclick="clearRecords()">Clear Demo Records</button>
+</section>
+</main>
 
-<footer style="text-align:center">
-<p>Hospital Management Toolkit | 2026</p>
-</footer>
+<script>
+const key="hospital_opd_demo";
+const form=document.getElementById("opdForm");
+const records=document.getElementById("records");
+const status=document.getElementById("status");
 
+document.getElementById("date").value=
+new Date().toISOString().slice(0,10);
+
+function getData(){
+try{return JSON.parse(localStorage.getItem(key)||"[]")}
+catch{return []}
+}
+
+function showRecords(){
+records.innerHTML="";
+const data=getData();
+
+if(data.length===0){
+records.innerHTML='<tr><td colspan="5">No registrations yet</td></tr>';
+return;
+}
+
+data.forEach(p=>{
+const tr=document.createElement("tr");
+[p.id,p.name,p.age,p.department,p.date].forEach(v=>{
+const td=document.createElement("td");
+td.textContent=v;
+tr.appendChild(td);
+});
+records.appendChild(tr);
+});
+}
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const data=getData();
+const patient={
+id:"DEMO-"+Date.now().toString().slice(-8),
+name:document.getElementById("name").value.trim(),
+age:document.getElementById("age").value,
+department:document.getElementById("department").value,
+date:document.getElementById("date").value
+};
+
+if(!patient.name)return;
+
+data.unshift(patient);
+
+try{
+localStorage.setItem(key,JSON.stringify(data));
+showRecords();
+status.textContent="Registration successful! ID: "+patient.id;
+form.reset();
+document.getElementById("date").value=
+new Date().toISOString().slice(0,10);
+}catch{
+status.textContent="Unable to save. Check browser storage.";
+}
+});
+
+function clearRecords(){
+if(confirm("Delete all demo records?")){
+localStorage.removeItem(key);
+showRecords();
+status.textContent="Demo records cleared.";
+}
+}
+
+showRecords();
+</script>
 </body>
 </html>
